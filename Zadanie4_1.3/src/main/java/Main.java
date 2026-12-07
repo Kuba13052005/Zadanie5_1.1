@@ -11,6 +11,7 @@ class Main {
       System.out.println("\n--- MENU ---");
       System.out.println("1. Dodaj nowego studenta");
       System.out.println("2. Wypisz wszystkich studentów");
+      System.out.println("3. Wyszukaj studenta po imieniu");
       System.out.println("0. Wyjście");
       System.out.print("Wybierz opcję: ");
 
@@ -39,13 +40,24 @@ class Main {
             }
             break;
 
+          case "3":
+            System.out.print("Podaj imię studenta do wyszukania: ");
+            String searchName = scanner.nextLine().trim();
+            Student found = s.findStudentByName(searchName);
+            if (found != null) {
+              System.out.println("Znaleziono: " + found.ToString());
+            } else {
+              System.out.println("Nie znaleziono studenta o podanym imieniu.");
+            }
+            break;
+
           case "0":
             running = false;
             System.out.println("Zamykanie programu...");
             break;
 
           default:
-            System.out.println("Nieprawidłowa opcja. Wybierz 1, 2 lub 0.");
+            System.out.println("Nieprawidłowa opcja. Wybierz 1, 2, 3 lub 0.");
         }
       } catch (IOException e) {
         System.out.println("Błąd operacji na pliku: " + e.getMessage());
